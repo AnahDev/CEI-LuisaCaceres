@@ -217,11 +217,27 @@
   --font-display:
     var(--font-baloo), ui-rounded, "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-hero: clamp(2.25rem, 10vw, 4.4rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.025em;
+
+  --text-page: clamp(1.9rem, 8vw, 3.75rem);
+  --text-page--line-height: 1.04;
+  --text-page--letter-spacing: -0.022em;
+
+  --text-section: clamp(1.75rem, 6.5vw, 3rem);
+  --text-section--line-height: 1.06;
+  --text-section--letter-spacing: -0.02em;
+
+  --text-lead: clamp(1rem, 2.5vw, 1.125rem);
+  --text-lead--line-height: 1.65;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
+  overflow-x: clip;
 }
 
 * {
@@ -231,6 +247,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: clip;
   background: var(--background);
   color: var(--on-background);
   font-family: var(--font-sans);
@@ -250,6 +267,38 @@ img {
 
 .dark ::selection {
   background: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+/* ============================================================
+   Iconos del panel administrativo (Material Symbols local)
+   Se sirve desde /public para no depender de Google Fonts al cargar
+   el dashboard y evitar el parpadeo de iconos como texto.
+   ============================================================ */
+
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url("/fonts/material-symbols-outlined.woff2") format("woff2");
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  direction: ltr;
+  font-family: "Material Symbols Outlined";
+  font-size: 24px;
+  font-style: normal;
+  font-weight: normal;
+  font-feature-settings: "liga";
+  letter-spacing: normal;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
 }
 
 /* Foco visible y consistente para navegación por teclado */
@@ -557,6 +606,11 @@ img {
   }
 }
 
+.peek-kid {
+  animation: peek 8s ease-in-out infinite both;
+  will-change: transform;
+}
+
 .peek-kid-img {
   transform-origin: bottom center;
   animation: peek-wiggle 3s ease-in-out infinite;
@@ -642,7 +696,6 @@ img {
     opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 .reveal-left {
@@ -660,6 +713,13 @@ img {
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -683,5 +743,47 @@ img {
 
   .marquee-track {
     animation: none !important;
+  }
+}
+
+/* ============================================================
+   Planilla de inscripción imprimible
+   ============================================================ */
+
+@page {
+  size: Letter;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body {
+    margin: 0;
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  #contenido,
+  main {
+    display: block !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  section {
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }

@@ -1,4 +1,4 @@
-import { Channel } from "@/types/post";
+import { Channel, ChannelApiName, ChannelId } from "@/types/post";
 
 export const CHANNELS: Channel[] = [
   {
@@ -9,24 +9,19 @@ export const CHANNELS: Channel[] = [
     iconFilled: true,
     color: "#0088cc",
   },
-  {
-    id: "facebook",
-    label: "Facebook",
-    shortLabel: "FB",
-    icon: "public",
-    iconFilled: true,
-    color: "#1877F2",
-  },
-  {
-    id: "instagram",
-    label: "Instagram",
-    shortLabel: "IG",
-    icon: "photo_camera",
-    iconFilled: false,
-    color: "#E1306C",
-  },
 ];
 
-export const DEFAULT_SELECTED_CHANNELS: Channel["id"][] = ["telegram", "facebook"];
+export const CHANNEL_ID_BY_API: Record<ChannelApiName, ChannelId> = {
+  TELEGRAM: "telegram",
+  FACEBOOK: "facebook",
+  INSTAGRAM: "instagram",
+};
+
+export function getChannelLabel(apiName: ChannelApiName): string {
+  const id = CHANNEL_ID_BY_API[apiName];
+  return CHANNELS.find((channel) => channel.id === id)?.label ?? apiName;
+}
+
+export const DEFAULT_SELECTED_CHANNELS: Channel["id"][] = ["telegram"];
 
 export const MAX_POST_LENGTH = 2200;
