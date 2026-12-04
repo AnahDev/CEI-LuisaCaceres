@@ -11,7 +11,9 @@ import {
   Pause,
   Play,
   Sparkles,
+  BadgePlus
 } from 'lucide-react';
+
 
 const CAROUSEL_SLIDES = [
   {
@@ -86,9 +88,8 @@ export default function Hero() {
           {CAROUSEL_SLIDES.map((item, index) => (
             <div
               key={item.id}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                index === currentSlide ? 'opacity-100' : 'opacity-0'
-              }`}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentSlide ? 'opacity-100' : 'opacity-0'
+                }`}
               aria-hidden={index !== currentSlide}
             >
               <Image
@@ -212,11 +213,10 @@ export default function Hero() {
                   className="grid size-11 place-items-center rounded-full"
                 >
                   <span
-                    className={`block rounded-full transition-all duration-300 ${
-                      index === currentSlide
-                        ? 'h-2.5 w-8 bg-sun'
-                        : 'h-2.5 w-2.5 bg-white/50 hover:bg-white/80'
-                    }`}
+                    className={`block rounded-full transition-all duration-300 ${index === currentSlide
+                      ? 'h-2.5 w-8 bg-sun'
+                      : 'h-2.5 w-2.5 bg-white/50 hover:bg-white/80'
+                      }`}
                   />
                 </button>
               ))}
@@ -225,7 +225,8 @@ export default function Hero() {
 
           <div className="absolute right-6 top-6 z-20 hidden rotate-3 items-center gap-3 rounded-2xl border border-white/40 bg-surface-container-lowest/95 px-4 py-3 text-on-surface shadow-[0_18px_36px_-20px_rgba(0,0,0,0.5)] backdrop-blur-md lg:flex">
             <span className="grid size-10 place-items-center rounded-xl bg-sun-container text-on-sun-container">
-              <Sparkles className="size-5" aria-hidden="true" />
+              {/* <Sparkles className="size-5" aria-hidden="true" /> */}
+              < BadgePlus className="size-5" aria-hidden="true" />
             </span>
             <span className="leading-tight">
               <span className="block font-display text-sm font-extrabold">Cupos abiertos</span>

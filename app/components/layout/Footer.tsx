@@ -118,7 +118,7 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col gap-4 rounded-[1.75rem] border border-sun/40 bg-sun-container p-6 text-on-sun-container shadow-[0_18px_36px_-24px_rgba(62,42,0,0.45)]">
-            <Sparkles className="size-7" aria-hidden="true" />
+            {/* <Sparkles className="size-7" aria-hidden="true" /> */}
             <p className="font-display text-2xl font-extrabold leading-tight">
               ¿Conocemos a tu peque?
             </p>
