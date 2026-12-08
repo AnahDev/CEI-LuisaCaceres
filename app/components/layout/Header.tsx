@@ -39,7 +39,7 @@ const NAV_LINKS: NavLinkItem[] = [
     children: [
       { label: 'Reseña Histórica', href: '/nosotros/historia' },
       { label: 'Organigrama', href: '/organigrama' },
-      { label: 'PEIC', href: '#' },
+      // { label: 'PEIC', href: '#' },
     ],
   },
   { label: 'Cartelera', href: '/cartelera', icon: Newspaper },
@@ -95,8 +95,8 @@ export default function Header() {
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 print:hidden">
         <div
           className={`mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-[1.6rem] border px-3 transition-all duration-300 sm:px-5 ${isScrolled
-              ? 'border-outline-variant/70 bg-background/92 shadow-[0_18px_40px_-28px_rgba(31,48,56,0.55)] backdrop-blur-xl'
-              : 'border-transparent bg-background/70 backdrop-blur-md'
+            ? 'border-outline-variant/70 bg-background/92 shadow-[0_18px_40px_-28px_rgba(31,48,56,0.55)] backdrop-blur-xl'
+            : 'border-transparent bg-background/70 backdrop-blur-md'
             }`}
         >
           <Logo />
@@ -116,8 +116,8 @@ export default function Header() {
                   href={link.href}
                   aria-current={isActive(link.href) ? 'page' : undefined}
                   className={`rounded-full px-2.5 py-2 text-[0.82rem] font-bold transition-all duration-200 ${isActive(link.href)
-                      ? 'bg-primary-container text-on-primary-container shadow-[inset_0_-2px_0_rgba(12,108,139,0.16)]'
-                      : 'text-on-surface-variant hover:bg-primary-container/45 hover:text-primary'
+                    ? 'bg-primary-container text-on-primary-container shadow-[inset_0_-2px_0_rgba(12,108,139,0.16)]'
+                    : 'text-on-surface-variant hover:bg-primary-container/45 hover:text-primary'
                     }`}
                 >
                   {link.label}
@@ -216,8 +216,8 @@ export default function Header() {
                   onClick={() => setIsMenuOpen(false)}
                   aria-current={isActive(link.href) ? 'page' : undefined}
                   className={`flex min-h-12 items-center gap-3 rounded-2xl px-3 py-3 text-[0.95rem] font-bold transition-colors ${isActive(link.href)
-                      ? 'bg-primary-container text-on-primary-container'
-                      : 'text-on-surface-variant hover:bg-primary-container/40 hover:text-primary'
+                    ? 'bg-primary-container text-on-primary-container'
+                    : 'text-on-surface-variant hover:bg-primary-container/40 hover:text-primary'
                     }`}
                 >
                   <span className="grid size-9 place-items-center rounded-xl bg-surface-container-high/70">
